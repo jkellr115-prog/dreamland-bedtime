@@ -1,0 +1,60 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 20% 20%, #55458c 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, #583c83 0%, transparent 35%),
+        linear-gradient(160deg, #17234f, #29204e 60%, #171b3d);
+    text-align: center;
+    padding: 25px 15px;
+}
+
+#app {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 25px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 0 30px rgba(190, 130, 255, 0.25);
+}
+
+h1 {
+    color: #ffd6f5;
+    font-size: 2rem;
+    text-shadow: 0 0 15px #e69cff;
+}
+
+h2 {
+    color: #bdeaff;
+    margin-top: 30px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+#countdown {
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(180, 140, 255, 0.2);
+    color: #ffe0f8;
+    font-size: 1.3rem;
+    box-shadow: 0 0 20px rgba(190, 150, 255, 0.2);
+}
+
+#stars {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #e78bcf, #9279e8);
+    font-weight: bold;
+}
