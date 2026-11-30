@@ -38,3 +38,34 @@ missions.forEach((mission) => {
 });
 
 updateStars();
+
+
+// Magical bedtime countdown
+
+const countdownDisplay = document.getElementById("countdown");
+
+function updateCountdown() {
+    const now = new Date();
+
+    const bedtime = new Date();
+    bedtime.setHours(20, 30, 0, 0);
+
+    if (now >= bedtime) {
+        countdownDisplay.textContent =
+            "🌙 It's Dreamland time! Sweet dreams, Megan!";
+        return;
+    }
+
+    const difference = bedtime - now;
+
+    const hours = Math.floor(difference / (1000 * 60 * 60));
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    countdownDisplay.textContent =
+        `✨ ${String(hours).padStart(2, "0")} : ${String(minutes).padStart(2, "0")} : ${String(seconds).padStart(2, "0")} ✨`;
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
