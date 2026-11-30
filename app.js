@@ -22,6 +22,8 @@ let dreamlandData = JSON.parse(
     localStorage.getItem("dreamlandData") || '{"days":{}}'
 );
 
+dreamlandData.payments = dreamlandData.payments || {};
+
 // Create today's record if one doesn't exist
 if (!dreamlandData.days[today]) {
     dreamlandData.days[today] = {
@@ -117,6 +119,10 @@ setInterval(updateCountdown, 1000);
 
 const parentButton = document.getElementById("parentButton");
 const parentArea = document.getElementById("parentArea");
+
+const approveRewardButton = document.getElementById("approveRewardButton");
+const approvalStatus = document.getElementById("approvalStatus");
+
 const closeParentButton = document.getElementById("closeParentButton");
 
 closeParentButton.addEventListener("click", () => {
@@ -187,6 +193,17 @@ function renderParentDashboard() {
     const weeklyStars = getWeeklyStars(weekStart);
     const weeklyMoney = (weeklyStars * 10 / 100).toFixed(2);
 
+    const payment = dreamlandData.payments[weekStart];
+
+if (payment) {
+    approvalStatus.textContent =
+        `✅ Approved: £${payment.amount} on ${payment.approvedOn}`;
+    approveRewardButton.disabled = true;
+} else {
+    approvalStatus.textContent = "This week's reward is awaiting approval.";
+    approveRewardButton.disabled = false;
+}
+
     document.getElementById("weeklyStars").textContent =
         `${weeklyStars} stars collected`;
 
@@ -246,3 +263,43 @@ function renderParentDashboard() {
         });
     }
 }
+
+approveRewardButton.addEventListener("click", () => {
+    const weekStart = getWeekStart(today);
+    const weeklyStars = getWeeklyStars(weekStart);
+
+    if (dreamlandData.payments[weekStart]) {
+        alert("This week's pocket money has already been approved.");
+        return;
+    }
+
+    if (weeklyStars === 0) {
+        alert("Megan hasn't earned any stars this week yet!");
+        return;
+    }
+
+    const amount = (weeklyStars * 10 / 100).toFixed(2);
+
+    const confirmed = confirm(
+        `Approve Megan's pocket money of £${amount}?`
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    dreamlandData.payments[weekStart] = {
+        stars: weeklyStars,
+        amount: amount,
+        approvedOn: today
+    };
+
+    localStorage.setItem("dreamlandData", JSON.stringify(dreamlandData));
+
+    approvalStatus.textContent =
+        `✅ Approved! £${amount} pocket money recorded.`;
+
+    approveRewardButton.disabled = true;
+
+    alert("Megan's pocket money has been recorded!");
+});
