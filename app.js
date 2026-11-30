@@ -112,3 +112,39 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+
+// PARENT AREA PIN LOCK 🔐
+
+const parentButton = document.getElementById("parentButton");
+const parentArea = document.getElementById("parentArea");
+
+parentButton.addEventListener("click", () => {
+
+    // Check whether a PIN has already been created
+    let savedPin = localStorage.getItem("dreamlandParentPin");
+
+    // Ask the parent to create a PIN on first use
+    if (!savedPin) {
+        const newPin = prompt("Create your 4-digit Parent PIN:");
+
+        if (!newPin || !/^\d{4}$/.test(newPin)) {
+            alert("Please enter exactly 4 numbers.");
+            return;
+        }
+
+        localStorage.setItem("dreamlandParentPin", newPin);
+        savedPin = newPin;
+
+        alert("Your Parent PIN has been created!");
+    }
+
+    // Ask for the PIN
+    const enteredPin = prompt("🔐 Enter your Parent PIN:");
+
+    if (enteredPin === savedPin) {
+        parentArea.style.display = "block";
+        parentButton.textContent = "🔓 Parent Area Open";
+    } else {
+        alert("Incorrect PIN. Try again!");
+    }
+});
