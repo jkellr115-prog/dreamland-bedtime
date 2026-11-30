@@ -148,3 +148,30 @@ parentButton.addEventListener("click", () => {
         alert("Incorrect PIN. Try again!");
     }
 });
+
+
+// WEEKLY REWARD HISTORY 👑
+
+function getWeekStart(dateString) {
+    const date = new Date(dateString + "T12:00:00");
+    const day = date.getDay();
+
+    // Monday is the first day of our week
+    const difference = day === 0 ? -6 : 1 - day;
+
+    date.setDate(date.getDate() + difference);
+    return date.toLocaleDateString("en-CA");
+}
+
+function getWeeklyStars(weekStart) {
+    let total = 0;
+
+    Object.keys(dreamlandData.days).forEach(date => {
+        if (getWeekStart(date) === weekStart) {
+            total += dreamlandData.days[date].completed.filter(Boolean).length;
+        }
+    });
+
+    return total;
+}
+
