@@ -141,10 +141,11 @@ parentButton.addEventListener("click", () => {
     // Ask for the PIN
     const enteredPin = prompt("🔐 Enter your Parent PIN:");
 
-    if (enteredPin === savedPin) {
-        parentArea.style.display = "block";
-        parentButton.textContent = "🔓 Parent Area Open";
-    } else {
+if (enteredPin === savedPin) {
+    parentArea.style.display = "block";
+    parentButton.textContent = "🔓 Parent Area Open";
+    renderParentDashboard();
+} else {
         alert("Incorrect PIN. Try again!");
     }
 });
@@ -175,3 +176,67 @@ function getWeeklyStars(weekStart) {
     return total;
 }
 
+function renderParentDashboard() {
+    const weekStart = getWeekStart(today);
+    const weeklyStars = getWeeklyStars(weekStart);
+    const weeklyMoney = (weeklyStars * 10 / 100).toFixed(2);
+
+    document.getElementById("weeklyStars").textContent =
+        `${weeklyStars} stars collected`;
+
+    document.getElementById("weeklyMoney").textContent =
+        `£${weeklyMoney} earned`;
+
+    const dailyHistory = document.getElementById("dailyHistory");
+    dailyHistory.innerHTML = "";
+
+    const monday = new Date(weekStart + "T12:00:00");
+
+    for (let i = 0; i < 7; i++) {
+        const date = new Date(monday);
+        date.setDate(monday.getDate() + i);
+
+        const dateKey = date.toLocaleDateString("en-CA");
+        const dayName = date.toLocaleDateString("en-GB", {
+            weekday: "long"
+        });
+
+        const record = dreamlandData.days[dateKey];
+        const stars = record
+            ? record.completed.filter(Boolean).length
+            : 0;
+
+        const row = document.createElement("p");
+        row.textContent = `${dayName}: ${stars} stars — ${stars * 10}p`;
+        dailyHistory.appendChild(row);
+    }
+
+    const previousWeeks = document.getElementById("previousWeeks");
+    previousWeeks.innerHTML = "";
+
+    const weekTotals = {};
+
+    Object.keys(dreamlandData.days).forEach(date => {
+        const start = getWeekStart(date);
+
+        if (start !== weekStart) {
+            const stars = dreamlandData.days[date].completed.filter(Boolean).length;
+            weekTotals[start] = (weekTotals[start] || 0) + stars;
+        }
+    });
+
+    const oldWeeks = Object.keys(weekTotals).sort().reverse();
+
+    if (oldWeeks.length === 0) {
+        previousWeeks.textContent = "No previous weeks recorded yet.";
+    } else {
+        oldWeeks.forEach(start => {
+            const stars = weekTotals[start];
+            const money = (stars * 10 / 100).toFixed(2);
+
+            const row = document.createElement("p");
+            row.textContent = `Week starting ${start}: ${stars} stars — £${money}`;
+            previousWeeks.appendChild(row);
+        });
+    }
+}
