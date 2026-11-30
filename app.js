@@ -1,4 +1,7 @@
 
+// MEGAN'S DREAMLAND ⭐
+
+// Our four bedtime missions
 const missions = [
     "👚 Put on pyjamas and brush teeth",
     "📺 Calm time — TV off and quiet activities",
@@ -6,43 +9,83 @@ const missions = [
     "🌙 Lights out by 20:30"
 ];
 
+// Find the areas on our webpage
 const missionsArea = document.getElementById("missions");
 const starsDisplay = document.getElementById("stars");
+const countdownDisplay = document.getElementById("countdown");
 
-let stars = 0;
+// Today's date, used to keep each day's rewards separate
+const today = new Date().toLocaleDateString("en-CA");
 
-function updateStars() {
-    starsDisplay.textContent =
-        `${stars} stars collected — ${stars * 10}p earned!`;
+// Load previously saved progress
+let dreamlandData = JSON.parse(
+    localStorage.getItem("dreamlandData") || '{"days":{}}'
+);
+
+// Create today's record if one doesn't exist
+if (!dreamlandData.days[today]) {
+    dreamlandData.days[today] = {
+        completed: [false, false, false, false]
+    };
 }
 
-missions.forEach((mission) => {
+let completed = dreamlandData.days[today].completed;
+
+// Save progress to the iPad or browser
+function saveProgress() {
+    dreamlandData.days[today].completed = completed;
+
+    localStorage.setItem(
+        "dreamlandData",
+        JSON.stringify(dreamlandData)
+    );
+}
+
+// Count completed missions
+function updateStars() {
+    const stars = completed.filter(Boolean).length;
+
+    starsDisplay.textContent =
+        `${stars} stars collected — ${stars * 10}p earned!`;
+
+    saveProgress();
+}
+
+// Create the mission buttons
+missions.forEach((mission, index) => {
     const button = document.createElement("button");
 
-    button.textContent = `⭐ ${mission}`;
     button.className = "mission";
 
-    button.addEventListener("click", () => {
-        if (button.classList.contains("completed")) {
-            return;
+    function updateButton() {
+        if (completed[index]) {
+            button.classList.add("completed");
+            button.textContent = `✨ ${mission} — Done!`;
+        } else {
+            button.classList.remove("completed");
+            button.textContent = `⭐ ${mission}`;
         }
+    }
 
-        button.classList.add("completed");
-        button.textContent = `✨ ${mission} — Done!`;
+    // Restore the saved state
+    updateButton();
 
-        stars++;
+    // Tap again to complete or undo a mission
+    button.addEventListener("click", () => {
+        completed[index] = !completed[index];
+
+        updateButton();
         updateStars();
     });
 
     missionsArea.appendChild(button);
 });
 
+// Show the saved star total
 updateStars();
 
 
-// Magical bedtime countdown
-
-const countdownDisplay = document.getElementById("countdown");
+// MAGICAL BEDTIME COUNTDOWN 🌙
 
 function updateCountdown() {
     const now = new Date();
@@ -58,8 +101,8 @@ function updateCountdown() {
 
     const difference = bedtime - now;
 
-    const hours = Math.floor(difference / (1000 * 60 * 60));
-    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const hours = Math.floor(difference / 3600000);
+    const minutes = Math.floor((difference / 60000) % 60);
     const seconds = Math.floor((difference / 1000) % 60);
 
     countdownDisplay.textContent =
@@ -67,5 +110,5 @@ function updateCountdown() {
 }
 
 updateCountdown();
-
 setInterval(updateCountdown, 1000);
+
