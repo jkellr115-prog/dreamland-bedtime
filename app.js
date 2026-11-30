@@ -117,6 +117,12 @@ setInterval(updateCountdown, 1000);
 
 const parentButton = document.getElementById("parentButton");
 const parentArea = document.getElementById("parentArea");
+const closeParentButton = document.getElementById("closeParentButton");
+
+closeParentButton.addEventListener("click", () => {
+    parentArea.style.display = "none";
+    parentButton.textContent = "🔐 Parent Area";
+});
 
 parentButton.addEventListener("click", () => {
 
