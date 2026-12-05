@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +10,7 @@
 </head>
 <body>
     <main id="app">
+
         <h1>✨ Megan's Dreamland ✨</h1>
         <p>Welcome to your magical bedtime adventure!</p>
 
@@ -23,26 +25,42 @@
         <p id="stars">0 stars collected</p>
 
         <h2>🧜‍♀️ Tonight's Missions</h2>
-<div id="missions"></div>
+        <div id="missions"></div>
 
         <button id="parentButton">🔐 Parent Area</button>
 
-<div id="parentArea" style="display: none;">
-    <h2>👑 Parent's Reward Chest</h2>
-<button id="closeParentButton">🔒 Close Parent Area</button>
-    <h3>⭐ This Week</h3>
-    <p id="weeklyStars">0 stars</p>
-    <p id="weeklyMoney">£0.00 earned</p>
+        <div id="parentArea" style="display: none;">
 
-    <h3>📅 Daily Breakdown</h3>
-    <div id="dailyHistory"></div>
+            <h2>👑 Parent's Reward Chest</h2>
 
-    <h3>🏆 Previous Weeks</h3>
-    <div id="previousWeeks"></div>
-    <h3>💰 Sunday Pocket Money</h3>
-<p id="approvalStatus">This week's reward is awaiting approval.</p>
-<button id="approveRewardButton">👑 Approve Pocket Money</button>
-</div>
+            <button id="closeParentButton">
+                🔒 Close Parent Area
+            </button>
+
+            <h3>⭐ This Week</h3>
+            <p id="weeklyStars">0 stars</p>
+            <p id="weeklyMoney">£0.00 earned</p>
+
+            <h3>📅 Daily Breakdown</h3>
+            <div id="dailyHistory"></div>
+
+            <h3>🏆 Previous Weeks</h3>
+            <div id="previousWeeks"></div>
+
+            <h3>💷 Payment History</h3>
+            <div id="paymentHistory"></div>
+
+            <h3>💰 Sunday Pocket Money</h3>
+            <p id="approvalStatus">
+                This week's reward is awaiting approval.
+            </p>
+
+            <button id="approveRewardButton">
+                👑 Approve Pocket Money
+            </button>
+
+        </div>
+
     </main>
 
     <script src="app.js"></script>
