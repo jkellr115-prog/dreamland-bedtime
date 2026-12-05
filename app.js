@@ -248,7 +248,8 @@ if (payment) {
         const dayName = date.toLocaleDateString("en-GB", {
             weekday: "long"
         });
-
+const record = dreamlandData.days[dateKey];
+        
 const stars = record
     ? record.completed.filter(Boolean).length
     : 0;
