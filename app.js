@@ -33,9 +33,12 @@ if (!dreamlandData.days[today]) {
 
 let completed = dreamlandData.days[today].completed;
 
-// Save progress to the iPad or browser
+// Save progress and nightly completion bonus
 function saveProgress() {
+    const bonus = completed.every(Boolean) ? 10 : 0;
+
     dreamlandData.days[today].completed = completed;
+    dreamlandData.days[today].bonus = bonus;
 
     localStorage.setItem(
         "dreamlandData",
@@ -43,12 +46,21 @@ function saveProgress() {
     );
 }
 
-// Count completed missions
+// Count completed missions and calculate bonus
 function updateStars() {
     const stars = completed.filter(Boolean).length;
 
+    const bonus = stars === 4 ? 10 : 0;
+    const totalMoney = (stars * 10) + bonus;
+
+    let message = `${stars} stars collected — ${stars * 10}p earned!`;
+
+    if (bonus > 0) {
+        message += ` 🎉 Plus 10p completion bonus!`;
+    }
+
     starsDisplay.textContent =
-        `${stars} stars collected — ${stars * 10}p earned!`;
+        `${message} Total: ${totalMoney}p`;
 
     saveProgress();
 }
@@ -176,12 +188,18 @@ function getWeekStart(dateString) {
     return date.toLocaleDateString("en-CA");
 }
 
+// Calculate total weekly earnings, including nightly bonuses
 function getWeeklyStars(weekStart) {
     let total = 0;
 
     Object.keys(dreamlandData.days).forEach(date => {
         if (getWeekStart(date) === weekStart) {
-            total += dreamlandData.days[date].completed.filter(Boolean).length;
+            const day = dreamlandData.days[date];
+
+            const stars = day.completed.filter(Boolean).length;
+            const bonus = day.bonus || 0;
+
+            total += (stars * 10) + bonus;
         }
     });
 
@@ -190,8 +208,15 @@ function getWeeklyStars(weekStart) {
 
 function renderParentDashboard() {
     const weekStart = getWeekStart(today);
-    const weeklyStars = getWeeklyStars(weekStart);
-    const weeklyMoney = (weeklyStars * 10 / 100).toFixed(2);
+    const weeklyEarnings = getWeeklyStars(weekStart);
+    const weeklyStars = Object.keys(dreamlandData.days).reduce((total, date) => {
+    if (getWeekStart(date) === weekStart) {
+        return total + dreamlandData.days[date].completed.filter(Boolean).length;
+    }
+    return total;
+}, 0);
+
+const weeklyMoney = (weeklyEarnings / 100).toFixed(2);
 
     const payment = dreamlandData.payments[weekStart];
 
@@ -224,14 +249,21 @@ if (payment) {
             weekday: "long"
         });
 
-        const record = dreamlandData.days[dateKey];
-        const stars = record
-            ? record.completed.filter(Boolean).length
-            : 0;
+const stars = record
+    ? record.completed.filter(Boolean).length
+    : 0;
 
-        const row = document.createElement("p");
-        row.textContent = `${dayName}: ${stars} stars — ${stars * 10}p`;
-        dailyHistory.appendChild(row);
+const bonus = record ? (record.bonus || 0) : 0;
+const dailyEarnings = (stars * 10) + bonus;
+
+const row = document.createElement("p");
+row.textContent = `${dayName}: ${stars} stars — ${dailyEarnings}p earned`;
+
+if (bonus > 0) {
+    row.textContent += " (includes 10p bonus!)";
+}
+
+dailyHistory.appendChild(row);
     }
 
     const previousWeeks = document.getElementById("previousWeeks");
@@ -239,28 +271,39 @@ if (payment) {
 
     const weekTotals = {};
 
-    Object.keys(dreamlandData.days).forEach(date => {
-        const start = getWeekStart(date);
+Object.keys(dreamlandData.days).forEach(date => {
+    const start = getWeekStart(date);
 
-        if (start !== weekStart) {
-            const stars = dreamlandData.days[date].completed.filter(Boolean).length;
-            weekTotals[start] = (weekTotals[start] || 0) + stars;
+    if (start !== weekStart) {
+        const day = dreamlandData.days[date];
+        const stars = day.completed.filter(Boolean).length;
+        const bonus = day.bonus || 0;
+
+        if (!weekTotals[start]) {
+            weekTotals[start] = {
+                stars: 0,
+                earnings: 0
+            };
         }
-    });
+
+        weekTotals[start].stars += stars;
+        weekTotals[start].earnings += (stars * 10) + bonus;
+    }
+});
 
     const oldWeeks = Object.keys(weekTotals).sort().reverse();
 
     if (oldWeeks.length === 0) {
         previousWeeks.textContent = "No previous weeks recorded yet.";
     } else {
-        oldWeeks.forEach(start => {
-            const stars = weekTotals[start];
-            const money = (stars * 10 / 100).toFixed(2);
+oldWeeks.forEach(start => {
+    const stars = weekTotals[start].stars;
+    const money = (weekTotals[start].earnings / 100).toFixed(2);
 
-            const row = document.createElement("p");
-            row.textContent = `Week starting ${start}: ${stars} stars — £${money}`;
-            previousWeeks.appendChild(row);
-        });
+    const row = document.createElement("p");
+    row.textContent = `Week starting ${start}: ${stars} stars — £${money}`;
+    previousWeeks.appendChild(row);
+});
     }
         const paymentHistory = document.getElementById("paymentHistory");
     paymentHistory.innerHTML = "";
@@ -284,19 +327,19 @@ if (payment) {
 
 approveRewardButton.addEventListener("click", () => {
     const weekStart = getWeekStart(today);
-    const weeklyStars = getWeeklyStars(weekStart);
+    const weeklyEarnings = getWeeklyStars(weekStart);
 
     if (dreamlandData.payments[weekStart]) {
         alert("This week's pocket money has already been approved.");
         return;
     }
 
-    if (weeklyStars === 0) {
+    if (weeklyEarnings === 0) {
         alert("Megan hasn't earned any stars this week yet!");
         return;
     }
 
-    const amount = (weeklyStars * 10 / 100).toFixed(2);
+    const amount = (weeklyEarnings / 100).toFixed(2);
 
     const confirmed = confirm(
         `Approve Megan's pocket money of £${amount}?`
