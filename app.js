@@ -262,6 +262,24 @@ if (payment) {
             previousWeeks.appendChild(row);
         });
     }
+        const paymentHistory = document.getElementById("paymentHistory");
+    paymentHistory.innerHTML = "";
+
+    const paymentWeeks = Object.keys(dreamlandData.payments).sort().reverse();
+
+    if (paymentWeeks.length === 0) {
+        paymentHistory.textContent = "No payments recorded yet.";
+    } else {
+        paymentWeeks.forEach(week => {
+            const payment = dreamlandData.payments[week];
+
+            const row = document.createElement("p");
+            row.textContent =
+                `Week starting ${week}: £${payment.amount} — Approved ${payment.approvedOn}`;
+
+            paymentHistory.appendChild(row);
+        });
+    }
 }
 
 approveRewardButton.addEventListener("click", () => {
