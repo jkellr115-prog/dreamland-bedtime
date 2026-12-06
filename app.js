@@ -2,9 +2,9 @@
 
 // The four bedtime missions
 const missions = [
- " Put on pyjamas and brush teeth",
- " Calm time — TV off and quiet activities",
- " Toilet, get into bed and read a book",
+ " 19:30 - Put on pyjamas and brush teeth",
+ " 19:45 - Calm time — TV off, quiet activities and Megan to read to Mum or Dad",
+ " 20:00 - Toilet, get into bed and read a book",
  " Lights out by 20:30"
 ];
 
