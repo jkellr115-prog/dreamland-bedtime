@@ -207,3 +207,84 @@ button { font-family: inherit; }
     .parent-stats { grid-template-columns: 1fr; }
     .mission { font-size: .94rem; }
 }
+
+
+/* Font-independent Dreamland decorations: drawn with CSS, not emoji glyphs. */
+.eyebrow::before, .eyebrow::after {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin: 0 10px;
+    vertical-align: 2px;
+    background: #ffdf91;
+    transform: rotate(45deg);
+    box-shadow: 0 0 12px rgba(255,223,145,.8);
+}
+.moon {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ffe7a6;
+    box-shadow: 0 0 17px rgba(255,231,166,.65);
+}
+.moon::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 10px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #7770b4;
+}
+.heading-icon {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    background: #ffd76f;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 95%, 50% 72%, 21% 95%, 32% 57%, 2% 35%, 39% 35%);
+    filter: drop-shadow(0 0 5px rgba(255,215,111,.7));
+}
+.chest {
+    width: 57px;
+    height: 43px;
+    margin: 3px auto 10px;
+    position: relative;
+    border: 3px solid #ffe4a4;
+    border-radius: 8px;
+    background: linear-gradient(135deg,#f3a7d4,#9d70d5);
+    box-shadow: 0 0 18px rgba(255,223,143,.55);
+}
+.chest::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    right: -5px;
+    top: 8px;
+    height: 8px;
+    border: 2px solid #ffe4a4;
+    background: #d68fc9;
+}
+.chest::after {
+    content: "";
+    position: absolute;
+    left: 22px;
+    top: 13px;
+    width: 8px;
+    height: 10px;
+    border-radius: 2px;
+    background: #ffe4a4;
+}
+.bottom-decoration span {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe7a6 0 22%, transparent 25%);
+}
+.reward-sparkles, .celebration-stars { color: #ffe4a4; }
