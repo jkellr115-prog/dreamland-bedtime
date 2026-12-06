@@ -1,105 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#281d59">
-    <title>Megan's Dreamland</title>
-    <link rel="stylesheet" href="style.css">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="theme-color" content="#281d59">
+ <title>Megan's Dreamland</title>
+ <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main id="app">
-        <header class="dreamland-header">
-            <div class="eyebrow">✨ A little magic before bedtime ✨</div>
-            <h1>Megan's <span>Dreamland</span></h1>
-            <p class="tagline">Dream big, earn stars, and reach for the stars!</p>
-            <div class="character-art">
-                <img src="assets/dreamland-characters.jpg" alt="Megan's mermaid friend and her capybara companion">
-            </div>
-            <div class="welcome-note">Welcome to your magical bedtime adventure, Megan!</div>
-        </header>
+ <main id="app">
+ <header class="dreamland-header">
+ <div class="eyebrow"> A little magic before bedtime </div>
+ <h1>Megan's <span>Dreamland</span></h1>
+ <p class="tagline">Dream big, earn stars, and reach for the stars!</p>
+ <div class="character-art">
+ <img src="assets/dreamland-characters.jpg" alt="Megan's mermaid friend and her capybara companion">
+ </div>
+ <div class="welcome-note">Welcome to your magical bedtime adventure, Megan!</div>
+ </header>
 
-        <section class="countdown-panel">
-            <div class="moon">🌙</div>
-            <div>
-                <h2>Time for Dreamland</h2>
-                <p>Our bedtime target is <strong>20:30</strong></p>
-                <div id="countdown">Your magical countdown will appear here!</div>
-            </div>
-            <div class="moon">✨</div>
-        </section>
+ <section class="countdown-panel">
+ <div class="moon" aria-hidden="true"></div>
+ <div>
+ <h2>Time for Dreamland</h2>
+ <p>Our bedtime target is <strong>20:30</strong></p>
+ <div id="countdown">Your magical countdown will appear here!</div>
+ </div>
+ <div class="moon"></div>
+ </section>
 
-        <section class="main-grid">
-            <div class="panel missions-panel">
-                <div class="section-heading">
-                    <span class="heading-icon">⭐</span>
-                    <div>
-                        <h2>Tonight's Missions</h2>
-                        <p>One little step at a time</p>
-                    </div>
-                </div>
-                <div id="missions"></div>
-                <div class="companion-tip">🦦 Your capybara pal is cheering you on!</div>
-            </div>
+ <section class="main-grid">
+ <div class="panel missions-panel">
+ <div class="section-heading">
+ <span class="heading-icon star-icon" aria-hidden="true"></span>
+ <div>
+ <h2>Tonight's Missions</h2>
+ <p>One little step at a time</p>
+ </div>
+ </div>
+ <div id="missions"></div>
+ <div class="companion-tip"> Your capybara pal is cheering you on!</div>
+ </div>
 
-            <div class="side-column">
-                <div class="panel stars-panel">
-                    <div class="section-heading">
-                        <span class="heading-icon">🌟</span>
-                        <div>
-                            <h2>Tonight's Stars</h2>
-                            <p>Every mission shines</p>
-                        </div>
-                    </div>
-                    <p id="stars">0 stars collected</p>
-                </div>
+ <div class="side-column">
+ <div class="panel stars-panel">
+ <div class="section-heading">
+ <span class="heading-icon"></span>
+ <div>
+ <h2>Tonight's Stars</h2>
+ <p>Every mission shines</p>
+ </div>
+ </div>
+ <p id="stars">0 stars collected</p>
+ </div>
 
-                <div class="reward-panel">
-                    <div class="chest">🎁</div>
-                    <h2>Reward Chest</h2>
-                    <p>Collect your stars and earn pocket money!</p>
-                    <div class="reward-sparkles">✨ ⭐ ✨</div>
-                </div>
-            </div>
-        </section>
-
-        <div class="bottom-decoration" aria-hidden="true">
-            <span>🧜‍♀️</span><span>🐚</span><span>🦦</span><span>⭐</span><span>🌸</span>
+ <div class="reward-panel">
+ <div class="chest" aria-hidden="true"></div>
+ <h2>Reward Chest</h2>
+ <p>Collect your stars and earn pocket money!</p>
+ <div class="reward-sparkles">
         </div>
+ </div>
+ </div>
+ </section>
 
-        <button id="parentButton" type="button">🔐 Parent Area</button>
+ <div class="bottom-decoration" aria-hidden="true">
+ <span></span><span></span><span></span><span></span><span></span>
+ </div>
 
-        <section id="parentArea" class="panel parent-panel" style="display: none;">
-            <h2>👑 Parent's Reward Chest</h2>
-            <button id="closeParentButton" type="button">🔒 Close Parent Area</button>
+ <button id="parentButton" type="button"> Parent Area</button>
 
-            <div class="parent-stats">
-                <div><h3>⭐ This Week</h3><p id="weeklyStars">0 stars</p><p id="weeklyMoney">£0.00 earned</p></div>
-                <div><h3>💰 Sunday Pocket Money</h3><p id="approvalStatus">This week's reward is awaiting approval.</p>
-                    <button id="approveRewardButton" type="button">👑 Approve Pocket Money</button>
-                </div>
-            </div>
+ <section id="parentArea" class="panel parent-panel" style="display: none;">
+ <h2> Parent's Reward Chest</h2>
+ <button id="closeParentButton" type="button"> Close Parent Area</button>
 
-            <h3>📅 Daily Breakdown</h3>
-            <div id="dailyHistory"></div>
-            <h3>🏆 Previous Weeks</h3>
-            <div id="previousWeeks"></div>
-            <h3>💷 Payment History</h3>
-            <div id="paymentHistory"></div>
-        </section>
-    </main>
+ <div class="parent-stats">
+ <div><h3> This Week</h3><p id="weeklyStars">0 stars</p><p id="weeklyMoney">£0.00 earned</p></div>
+ <div><h3> Sunday Pocket Money</h3><p id="approvalStatus">This week's reward is awaiting approval.</p>
+ <button id="approveRewardButton" type="button"> Approve Pocket Money</button>
+ </div>
+ </div>
 
-    <div id="celebration" class="celebration" role="dialog" aria-modal="true"
-         aria-labelledby="celebrationTitle" style="display: none;">
-        <div class="celebration-card">
-            <div class="celebration-stars" aria-hidden="true">✨ ⭐ 🌙 ⭐ ✨</div>
-            <h2 id="celebrationTitle">Dreamland reward unlocked!</h2>
-            <p id="celebrationMessage">Amazing work, Megan!</p>
-            <p>🧜‍♀️ Your mermaid and capybara friends are so proud of you! 🦦</p>
-            <button id="closeCelebrationButton" type="button">Back to Dreamland</button>
+ <h3> Daily Breakdown</h3>
+ <div id="dailyHistory"></div>
+ <h3> Previous Weeks</h3>
+ <div id="previousWeeks"></div>
+ <h3> Payment History</h3>
+ <div id="paymentHistory"></div>
+ </section>
+ </main>
+
+ <div id="celebration" class="celebration" role="dialog" aria-modal="true"
+ aria-labelledby="celebrationTitle" style="display: none;">
+ <div class="celebration-card">
+ <div class="celebration-stars" aria-hidden="true">
         </div>
-    </div>
+ <h2 id="celebrationTitle">Dreamland reward unlocked!</h2>
+ <p id="celebrationMessage">Amazing work, Megan!</p>
+ <p> Your mermaid and capybara friends are so proud of you! </p>
+ <button id="closeCelebrationButton" type="button">Back to Dreamland</button>
+ </div>
+ </div>
 
-    <script src="app.js"></script>
+ <script src="app.js"></script>
 </body>
 </html>
